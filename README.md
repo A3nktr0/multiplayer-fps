@@ -1,5 +1,16 @@
 ## multiplayer_fps
 
+### How it works
+
+Run the server into terminal and run the client in another terminal
+
+```cmd
+cargo run --bin server
+
+cargo run --bin client
+```
+
+
 ### Instructions
 
 Write your own version of the game [maze wars](https://www.youtube.com/watch?v=5V5X5SbSjns). You should recreate all the elements of the game, but you have freedom to implement the user interface.
