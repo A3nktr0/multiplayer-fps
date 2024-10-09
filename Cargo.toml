@@ -1,0 +1,45 @@
+[package]
+name = "multiplayer_fps_retry"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "server"
+path = "src/bin/server.rs"
+
+[[bin]]
+name = "client"
+path = "src/bin/client.rs"
+
+[dependencies]
+bevy = { version = "0.14.2", features = ["bevy_dev_tools", "dynamic_linking"] }
+bevy_rapier3d = "0.27.0"
+# renet = "0.0.16"
+renet = {version = "0.0.16", default-features=false, features = ["bevy", "serde"]}
+log = { version = "*", features = ["max_level_debug", "release_max_level_warn"] }
+
+bevy_renet = "0.0.12"
+bevy_egui = "0.29.0"
+serde = "1.0.210"
+serde_json = "1.0.128"
+bincode = "1.3.3"
+rand = "0.8.5"
+
+# Enable a small amount of optimization in the dev profile.
+[profile.dev]
+opt-level = 1
+
+# Enable a large amount of optimization in the dev profile for dependencies.
+[profile.dev.package."*"]
+opt-level = 3
+
+# [target.'cfg(target_os = "windows")']
+
+# Enable more optimization in the release profile at the cost of compile time.
+[profile.release]
+# Compile the entire crate as one unit.
+# Slows compile times, marginal improvements.
+codegen-units = 1
+# Do a second optimization pass over the entire program, including dependencies.
+# Slows compile times, marginal improvements.
+lto = "thin"
